@@ -1,0 +1,363 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QuestionnairePenguin.MainPage"
+             x:Name="_QuestionnairePage_"
+             Title="Анкета игрового клуба"
+             BackgroundColor="#F4F7FB">
+    <ContentPage.Resources>
+        <Style TargetType="Entry">
+            <Setter Property="FontFamily" Value="OpenSansRegular" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="TextColor" Value="#162C50" />
+            <Setter Property="PlaceholderColor" Value="#64748B" />
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="MinimumHeightRequest" Value="44" />
+        </Style>
+        <Style TargetType="Editor">
+            <Setter Property="FontFamily" Value="OpenSansRegular" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="TextColor" Value="#162C50" />
+            <Setter Property="PlaceholderColor" Value="#64748B" />
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="MinimumHeightRequest" Value="44" />
+        </Style>
+        <Style TargetType="Picker">
+            <Setter Property="FontFamily" Value="OpenSansRegular" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="TextColor" Value="#162C50" />
+            <Setter Property="TitleColor" Value="#64748B" />
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="MinimumHeightRequest" Value="44" />
+        </Style>
+        <Style TargetType="RadioButton">
+            <Setter Property="FontFamily" Value="OpenSansRegular" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="TextColor" Value="#162C50" />
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="MinimumHeightRequest" Value="44" />
+        </Style>
+        <Style TargetType="DatePicker">
+            <Setter Property="FontFamily" Value="OpenSansRegular" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="TextColor" Value="#162C50" />
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="MinimumHeightRequest" Value="44" />
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="FontFamily" Value="OpenSansSemibold" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="MinimumHeightRequest" Value="44" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView x:Name="_MainScrollView_">
+        <Grid x:Name="_MainGrid_"
+              Padding="20"
+              RowSpacing="12"
+              ColumnSpacing="12"
+              RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+              ColumnDefinitions="120,*">
+            <Border x:Name="_HeaderBorder_"
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    Margin="0,0,0,4"
+                    Padding="20"
+                    Stroke="#D8E2F0"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 20"
+                    BackgroundColor="White">
+                <VerticalStackLayout x:Name="_HeaderLayout_" Spacing="6">
+                    <Image x:Name="_ClubLogoImage_"
+                           Source="game_logo.png"
+                           Aspect="AspectFit"
+                           HeightRequest="120"
+                           HorizontalOptions="Center" />
+                    <Label x:Name="_TitleLabel_"
+                           Text="Анкета участника игрового клуба"
+                           FontSize="26"
+                           FontAttributes="Bold"
+                           TextColor="#162C50"
+                           HorizontalTextAlignment="Center" />
+                    <Label x:Name="_SubtitleLabel_"
+                           Text="Ответьте на вопросы, чтобы подобрать команду и удобный формат турниров."
+                           FontSize="15"
+                           FontAttributes="None"
+                           TextColor="#475569"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label x:Name="_NameLabel_"
+                   Grid.Row="1"
+                   Grid.Column="0"
+                   Text="Имя *"
+                   FontSize="15"
+                   FontAttributes="Bold"
+                   TextColor="#162C50"
+                   VerticalOptions="Center" />
+            <Entry x:Name="_NameEntry_"
+                   Grid.Row="1"
+                   Grid.Column="1"
+                   Placeholder="Введите имя или ник"
+                   Keyboard="Text"
+                   MaxLength="40"
+                   TextChanged="OnRequiredFieldChanged" />
+
+            <Label x:Name="_EmailLabel_"
+                   Grid.Row="2"
+                   Grid.Column="0"
+                   Text="Email *"
+                   FontSize="15"
+                   FontAttributes="Bold"
+                   TextColor="#162C50"
+                   VerticalOptions="Center" />
+            <Entry x:Name="_EmailEntry_"
+                   Grid.Row="2"
+                   Grid.Column="1"
+                   Placeholder="name@example.com"
+                   Keyboard="Email"
+                   MaxLength="80"
+                   TextChanged="OnRequiredFieldChanged" />
+
+            <Label x:Name="_AboutLabel_"
+                   Grid.Row="3"
+                   Grid.Column="0"
+                   Text="О себе"
+                   FontSize="15"
+                   FontAttributes="Bold"
+                   TextColor="#162C50"
+                   VerticalOptions="Start" />
+            <Editor x:Name="_AboutEditor_"
+                    Grid.Row="3"
+                    Grid.Column="1"
+                    Placeholder="Расскажите о любимых играх и опыте"
+                    AutoSize="TextChanges"
+                    MaxLength="300"
+                    HeightRequest="100" />
+
+            <Label x:Name="_GenreLabel_"
+                   Grid.Row="4"
+                   Grid.Column="0"
+                   Text="Любимый жанр"
+                   FontSize="15"
+                   FontAttributes="Bold"
+                   TextColor="#162C50"
+                   VerticalOptions="Center" />
+            <Picker x:Name="_FavoriteGenrePicker_"
+                    Grid.Row="4"
+                    Grid.Column="1"
+                    Title="Выберите жанр"
+                    SelectedIndex="-1">
+                <Picker.Items>
+                    <x:String>Шутеры</x:String>
+                    <x:String>RPG</x:String>
+                    <x:String>Стратегии</x:String>
+                    <x:String>Гонки</x:String>
+                    <x:String>Инди</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Label x:Name="_FormatLabel_"
+                   Grid.Row="5"
+                   Grid.Column="0"
+                   Text="Формат участия"
+                   FontSize="15"
+                   FontAttributes="Bold"
+                   TextColor="#162C50"
+                   VerticalOptions="Start" />
+            <VerticalStackLayout x:Name="_FormatLayout_"
+                                 Grid.Row="5"
+                                 Grid.Column="1"
+                                 Spacing="4">
+                <RadioButton x:Name="_OfflineRadioButton_"
+                             Content="Очно"
+                             GroupName="MeetingFormat"
+                             Value="offline"
+                             IsChecked="True" />
+                <RadioButton x:Name="_OnlineRadioButton_"
+                             Content="Онлайн"
+                             GroupName="MeetingFormat"
+                             Value="online" />
+                <RadioButton x:Name="_HybridRadioButton_"
+                             Content="Гибрид"
+                             GroupName="MeetingFormat"
+                             Value="hybrid" />
+            </VerticalStackLayout>
+
+            <Label x:Name="_NotificationsLabel_"
+                   Grid.Row="6"
+                   Grid.Column="0"
+                   Text="Уведомления"
+                   FontSize="15"
+                   FontAttributes="Bold"
+                   TextColor="#162C50"
+                   VerticalOptions="Start" />
+            <VerticalStackLayout x:Name="_NotificationsLayout_"
+                                 Grid.Row="6"
+                                 Grid.Column="1"
+                                 Spacing="6">
+                <HorizontalStackLayout x:Name="_NewsRow_" Spacing="8">
+                    <CheckBox x:Name="_NewsCheckBox_"
+                              IsChecked="True"
+                              Color="#2463EB" />
+                    <Label x:Name="_NewsLabel_"
+                           Text="Новости клуба"
+                           FontSize="15"
+                           FontAttributes="None"
+                           TextColor="#334155"
+                           VerticalOptions="Center" />
+                </HorizontalStackLayout>
+                <HorizontalStackLayout x:Name="_ReminderRow_" Spacing="8">
+                    <CheckBox x:Name="_ReminderCheckBox_"
+                              IsChecked="False"
+                              Color="#2463EB" />
+                    <Label x:Name="_ReminderLabel_"
+                           Text="Напоминания о турнирах"
+                           FontSize="15"
+                           FontAttributes="None"
+                           TextColor="#334155"
+                           VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+            <Label x:Name="_SwitchLabel_"
+                   Grid.Row="7"
+                   Grid.Column="0"
+                   Text="Рассылка"
+                   FontSize="15"
+                   FontAttributes="Bold"
+                   TextColor="#162C50"
+                   VerticalOptions="Center" />
+            <Switch x:Name="_NewsletterSwitch_"
+                    Grid.Row="7"
+                    Grid.Column="1"
+                    IsToggled="False"
+                    OnColor="#2463EB"
+                    HorizontalOptions="Start" />
+
+            <Label x:Name="_DateLabel_"
+                   Grid.Row="8"
+                   Grid.Column="0"
+                   Text="Дата турнира"
+                   FontSize="15"
+                   FontAttributes="Bold"
+                   TextColor="#162C50"
+                   VerticalOptions="Center" />
+            <DatePicker x:Name="_MeetingDatePicker_"
+                        Grid.Row="8"
+                        Grid.Column="1"
+                        Format="dd.MM.yyyy"
+                        Date="09/25/2026"
+                        MinimumDate="01/01/2026"
+                        MaximumDate="12/31/2026" />
+
+            <Label x:Name="_ActivityLabel_"
+                   Grid.Row="9"
+                   Grid.Column="0"
+                   Text="Активность"
+                   FontSize="15"
+                   FontAttributes="Bold"
+                   TextColor="#162C50"
+                   VerticalOptions="Center" />
+            <HorizontalStackLayout x:Name="_ActivityLayout_"
+                                   Grid.Row="9"
+                                   Grid.Column="1"
+                                   Spacing="12">
+                <Slider x:Name="_ActivitySlider_"
+                        Minimum="1"
+                        Maximum="10"
+                        Value="5"
+                        WidthRequest="220"
+                        MinimumTrackColor="#2463EB"
+                        MaximumTrackColor="#CBD5E1"
+                        ThumbColor="#2463EB"
+                        VerticalOptions="Center" />
+                <Label x:Name="_ActivityValueLabel_"
+                       Text="{Binding Source={x:Reference _ActivitySlider_}, Path=Value, Mode=OneWay, StringFormat='{0:F0} из 10'}"
+                       FontSize="15"
+                       FontAttributes="None"
+                       TextColor="#334155"
+                       VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <Border x:Name="_PreviewBorder_"
+                    Grid.Row="10"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    Padding="12"
+                    Stroke="#B8D4FF"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    BackgroundColor="#EAF2FF">
+                <Label x:Name="_PreviewLabel_"
+                       Text="{Binding Source={x:Reference _NameEntry_}, Path=Text, Mode=OneWay, StringFormat='Участник: {0}'}"
+                       FontSize="15"
+                       FontAttributes="Bold"
+                       TextColor="#2463EB" />
+            </Border>
+
+            <Label x:Name="_RequiredHintLabel_"
+                   Grid.Row="11"
+                   Grid.Column="0"
+                   Grid.ColumnSpan="2"
+                   Text="Заполните имя и email, чтобы отправить анкету."
+                   FontSize="15"
+                   FontAttributes="Italic"
+                   TextColor="#B45309"
+                   IsVisible="True" />
+
+            <HorizontalStackLayout x:Name="_ActionsLayout_"
+                                   Grid.Row="12"
+                                   Grid.Column="0"
+                                   Grid.ColumnSpan="2"
+                                   Margin="0,4,0,0"
+                                   Spacing="12"
+                                   HorizontalOptions="Center">
+                <Button x:Name="_ShowResultButton_"
+                        Text="Показать результат"
+                        Clicked="OnShowResultClicked"
+                        BackgroundColor="#2463EB"
+                        TextColor="White"
+                        CornerRadius="12"
+                        Padding="18,12" />
+                <Button x:Name="_ClearButton_"
+                        Text="Очистить"
+                        Clicked="OnClearClicked"
+                        BackgroundColor="White"
+                        TextColor="#2463EB"
+                        BorderColor="#2463EB"
+                        BorderWidth="2"
+                        CornerRadius="12"
+                        Padding="18,12" />
+            </HorizontalStackLayout>
+
+            <Border x:Name="_ResultBorder_"
+                    Grid.Row="13"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    Margin="0,4,0,0"
+                    Padding="16"
+                    Stroke="#B8D4FF"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 16"
+                    BackgroundColor="White"
+                    IsVisible="False">
+                <VerticalStackLayout x:Name="_ResultLayout_" Spacing="8">
+                    <Label x:Name="_ResultTitleLabel_"
+                           Text="Ваши ответы"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#162C50" />
+                    <Label x:Name="_SummaryLabel_"
+                           Text=""
+                           FontSize="15"
+                           FontAttributes="None"
+                           TextColor="#334155"
+                           LineBreakMode="WordWrap" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>
